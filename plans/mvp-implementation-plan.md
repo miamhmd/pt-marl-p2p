@@ -2,7 +2,7 @@
 
 **Goal:** demonstrate the complete learning-and-trading loop and compare three behavioral settings under identical market conditions. A correct, explainable demo is the target; findings remain preliminary.
 
-**Status:** documentation only; all functionality/results below are planned. This is the active MVP plan; the research proposal and reference papers remain in `docs/`.
+**Status:** Phase 0 is implemented and validated (configuration, seed streams, frozen scenarios and provenance). Phases 1-5 remain planned; no auction, training or experimental results exist yet. See `docs/demo-contract.md` and `docs/phase0-validation.md`. Research sources remain in `docs/`.
 
 **Scope:** three synthetic prosumers, six hourly periods, price-only bidding, midpoint double auction, grid fallback, one DA-MADDPG-style learner, and an offline report. Defer storage, flexible demand, networks, fees/losses, real data, heterogeneous references, empirical calibration, external baselines, algorithm swaps and paper-scale experiments.
 
@@ -80,16 +80,16 @@ flowchart LR
 
 **To do**
 
-- [ ] Create the package/config loader and isolated Python 3.11 CPU environment; pin NumPy, PyTorch, PyYAML, Matplotlib and pytest.
-- [ ] Encode the shared specification, three settings, named RNG streams and run manifest.
-- [ ] Generate/save scenario splits, tie permutations and noise-free fixture; document the walkthrough and implementation status.
+- [x] Create the package/config loader and isolated Python 3.11 CPU environment; pin NumPy, PyTorch, PyYAML, Matplotlib and pytest.
+- [x] Encode the shared specification, three settings, named RNG streams and run manifest.
+- [x] Generate/save scenario splits, tie permutations and noise-free fixture; document the walkthrough and implementation status.
 
 **Deliverables:** `configs/mvp.yaml`, dependency lock, `config.py`, `seeds.py`, `scenarios.py`, scenario files and `docs/demo-contract.md`.
 
 **Validate / completion gate**
 
-- [ ] Clean installation loads the configuration and regenerates identical scenarios; split IDs do not overlap.
-- [ ] Settings differ only in reward mode/lambdas; mean lambda equals 2; each base agent sells twice and buys four times.
+- [x] Clean installation loads the configuration and regenerates identical scenarios; split IDs do not overlap.
+- [x] Settings differ only in reward mode/lambdas; mean lambda equals 2; each base agent sells twice and buys four times.
 
 ### Phase 1: implement the auction and environment
 

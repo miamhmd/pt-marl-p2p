@@ -1,0 +1,189 @@
+{
+  "config_sha256": "228c06c390af176c260d4b8a42fa1b07c0a9da9c58bdd0d4c548d4a1b65a5b73",
+  "files": {
+    "settings.json": "41944ad03d674e3aeebfd3b619ff3b5e4582d9ea5d5a7c4c49c7d43fa43e9d39",
+    "test.json": "71c8875b6308202cf2255dd8b55c6a1774e8acc51bc02955078e0199dbedbe8d",
+    "train.json": "970bfeed78ca14f550e1dec2661e1cea46c24dfbc978e611cd807e897567df14",
+    "validation.json": "fba2ab036b3460b4b8c8e8b81b74c5275e96018890f4e303aa14c236a4aacd26",
+    "walkthrough.json": "f8e42a9393b89cbd031af8abb78b2fbbbf4107bb280bc9dcd297428eba3e2e60"
+  },
+  "generator_version": 1,
+  "numpy": "2.4.6",
+  "scenario_streams": {
+    "test": {
+      "derivation": "SeedSequence([root, stream_id]) -> uint32; PCG64",
+      "root_seed": 300,
+      "streams": {
+        "exploration": {
+          "id": 23,
+          "seed": 1664476979
+        },
+        "network_init": {
+          "id": 21,
+          "seed": 2322457903
+        },
+        "numpy_global": {
+          "id": 26,
+          "seed": 2603936748
+        },
+        "python": {
+          "id": 25,
+          "seed": 1449991823
+        },
+        "replay_sampling": {
+          "id": 24,
+          "seed": 1188269278
+        },
+        "scenario_values": {
+          "id": 11,
+          "seed": 579327581
+        },
+        "tie_orders": {
+          "id": 12,
+          "seed": 1056156300
+        },
+        "training_scenario_order": {
+          "id": 22,
+          "seed": 934421556
+        }
+      }
+    },
+    "train": {
+      "derivation": "SeedSequence([root, stream_id]) -> uint32; PCG64",
+      "root_seed": 100,
+      "streams": {
+        "exploration": {
+          "id": 23,
+          "seed": 3474704684
+        },
+        "network_init": {
+          "id": 21,
+          "seed": 4262358412
+        },
+        "numpy_global": {
+          "id": 26,
+          "seed": 2108318654
+        },
+        "python": {
+          "id": 25,
+          "seed": 297962269
+        },
+        "replay_sampling": {
+          "id": 24,
+          "seed": 1837335958
+        },
+        "scenario_values": {
+          "id": 11,
+          "seed": 1616940812
+        },
+        "tie_orders": {
+          "id": 12,
+          "seed": 2303174609
+        },
+        "training_scenario_order": {
+          "id": 22,
+          "seed": 3667356344
+        }
+      }
+    },
+    "validation": {
+      "derivation": "SeedSequence([root, stream_id]) -> uint32; PCG64",
+      "root_seed": 200,
+      "streams": {
+        "exploration": {
+          "id": 23,
+          "seed": 199715345
+        },
+        "network_init": {
+          "id": 21,
+          "seed": 1915801609
+        },
+        "numpy_global": {
+          "id": 26,
+          "seed": 124573917
+        },
+        "python": {
+          "id": 25,
+          "seed": 3433991978
+        },
+        "replay_sampling": {
+          "id": 24,
+          "seed": 1188952304
+        },
+        "scenario_values": {
+          "id": 11,
+          "seed": 3998573811
+        },
+        "tie_orders": {
+          "id": 12,
+          "seed": 2316479777
+        },
+        "training_scenario_order": {
+          "id": 22,
+          "seed": 513085278
+        }
+      }
+    },
+    "walkthrough": {
+      "derivation": "SeedSequence([root, stream_id]) -> uint32; PCG64",
+      "root_seed": 400,
+      "streams": {
+        "exploration": {
+          "id": 23,
+          "seed": 1566528105
+        },
+        "network_init": {
+          "id": 21,
+          "seed": 805362227
+        },
+        "numpy_global": {
+          "id": 26,
+          "seed": 3412894001
+        },
+        "python": {
+          "id": 25,
+          "seed": 1263354409
+        },
+        "replay_sampling": {
+          "id": 24,
+          "seed": 2923642292
+        },
+        "scenario_values": {
+          "id": 11,
+          "seed": 3924958324
+        },
+        "tie_orders": {
+          "id": 12,
+          "seed": 2100431940
+        },
+        "training_scenario_order": {
+          "id": 22,
+          "seed": 3966882835
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "shapes": {
+    "test": [
+      16,
+      6,
+      3
+    ],
+    "train": [
+      64,
+      6,
+      3
+    ],
+    "validation": [
+      16,
+      6,
+      3
+    ],
+    "walkthrough": [
+      1,
+      6,
+      3
+    ]
+  }
+}

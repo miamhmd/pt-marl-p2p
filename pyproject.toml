@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pt-marl"
+version = "0.1.0"
+description = "Three-prosumer PT-MARL demonstration (Phase 0 contract)"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy==2.4.6", "torch==2.15.0+cpu", "PyYAML==6.0.4", "matplotlib==3.11.2"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

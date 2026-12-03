@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MVP local tooling, verification environments and generated experiment output
+.tools/
+.venv-*/
+runs/
+report/

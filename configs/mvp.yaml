@@ -1,0 +1,52 @@
+schema_version: 1
+name: three-prosumer-pt-marl-mvp
+agent_ids: [A, B, C]
+periods: 6
+dt_hours: 1.0
+market:
+  grid_buy: 0.30
+  grid_sell: 0.10
+profiles:
+  demand_kwh: 1.0
+  pv_kwh: 3.0
+  pv_periods: [[1, 4], [2, 5], [3, 6]] # one-based period labels per agent
+scenarios:
+  noise_low: 0.8
+  noise_high: 1.2
+  train_episodes: 64
+  validation_episodes: 16
+  test_episodes: 16
+  train_seed: 100
+  validation_seed: 200
+  test_seed: 300
+  fixture_seed: 400
+behavior:
+  reference_price: 0.20
+  gain_curvature: 0.88
+  loss_curvature: 0.88
+  money_scale: 1.0
+  homogeneous_lambdas: [2.0, 2.0, 2.0]
+  heterogeneous_lambdas: [1.0, 2.0, 3.0]
+learner:
+  hidden_sizes: [32, 32]
+  gamma: 1.0
+  actor_lr: 0.0003
+  critic_lr: 0.001
+  batch_size: 128
+  replay_capacity: 20000
+  warmup_steps: 256
+  updates_per_agent_step: 1
+  target_rate: 0.005
+  gradient_cap: 10.0
+  training_episodes: 2000
+  exploration_start: 0.15
+  exploration_end: 0.03
+  exploration_decay_fraction: 0.8
+evaluation:
+  training_seeds: [0, 1, 2]
+  assignment_check_seed: 0
+  cyclic_assignments: [[3.0, 1.0, 2.0], [2.0, 3.0, 1.0]]
+reproducibility:
+  device: cpu
+  threads: 1
+  deterministic: true

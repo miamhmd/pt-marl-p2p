@@ -1,0 +1,340 @@
+{
+  "het": {
+    "loss_aversion": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "reward_mode": "pt_value",
+    "setting": "het",
+    "shared": {
+      "agent_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "behavior": {
+        "gain_curvature": 0.88,
+        "heterogeneous_lambdas": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "homogeneous_lambdas": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "loss_curvature": 0.88,
+        "money_scale": 1.0,
+        "reference_price": 0.2
+      },
+      "dt_hours": 1.0,
+      "evaluation": {
+        "assignment_check_seed": 0,
+        "cyclic_assignments": [
+          [
+            3.0,
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            3.0,
+            1.0
+          ]
+        ],
+        "training_seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      "learner": {
+        "actor_lr": 0.0003,
+        "batch_size": 128,
+        "critic_lr": 0.001,
+        "exploration_decay_fraction": 0.8,
+        "exploration_end": 0.03,
+        "exploration_start": 0.15,
+        "gamma": 1.0,
+        "gradient_cap": 10.0,
+        "hidden_sizes": [
+          32,
+          32
+        ],
+        "replay_capacity": 20000,
+        "target_rate": 0.005,
+        "training_episodes": 2000,
+        "updates_per_agent_step": 1,
+        "warmup_steps": 256
+      },
+      "market": {
+        "grid_buy": 0.3,
+        "grid_sell": 0.1
+      },
+      "name": "three-prosumer-pt-marl-mvp",
+      "periods": 6,
+      "profiles": {
+        "demand_kwh": 1.0,
+        "pv_kwh": 3.0,
+        "pv_periods": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "reproducibility": {
+        "deterministic": true,
+        "device": "cpu",
+        "threads": 1
+      },
+      "scenarios": {
+        "fixture_seed": 400,
+        "noise_high": 1.2,
+        "noise_low": 0.8,
+        "test_episodes": 16,
+        "test_seed": 300,
+        "train_episodes": 64,
+        "train_seed": 100,
+        "validation_episodes": 16,
+        "validation_seed": 200
+      },
+      "schema_version": 1
+    },
+    "training_seed": 0
+  },
+  "hom": {
+    "loss_aversion": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "reward_mode": "pt_value",
+    "setting": "hom",
+    "shared": {
+      "agent_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "behavior": {
+        "gain_curvature": 0.88,
+        "heterogeneous_lambdas": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "homogeneous_lambdas": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "loss_curvature": 0.88,
+        "money_scale": 1.0,
+        "reference_price": 0.2
+      },
+      "dt_hours": 1.0,
+      "evaluation": {
+        "assignment_check_seed": 0,
+        "cyclic_assignments": [
+          [
+            3.0,
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            3.0,
+            1.0
+          ]
+        ],
+        "training_seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      "learner": {
+        "actor_lr": 0.0003,
+        "batch_size": 128,
+        "critic_lr": 0.001,
+        "exploration_decay_fraction": 0.8,
+        "exploration_end": 0.03,
+        "exploration_start": 0.15,
+        "gamma": 1.0,
+        "gradient_cap": 10.0,
+        "hidden_sizes": [
+          32,
+          32
+        ],
+        "replay_capacity": 20000,
+        "target_rate": 0.005,
+        "training_episodes": 2000,
+        "updates_per_agent_step": 1,
+        "warmup_steps": 256
+      },
+      "market": {
+        "grid_buy": 0.3,
+        "grid_sell": 0.1
+      },
+      "name": "three-prosumer-pt-marl-mvp",
+      "periods": 6,
+      "profiles": {
+        "demand_kwh": 1.0,
+        "pv_kwh": 3.0,
+        "pv_periods": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "reproducibility": {
+        "deterministic": true,
+        "device": "cpu",
+        "threads": 1
+      },
+      "scenarios": {
+        "fixture_seed": 400,
+        "noise_high": 1.2,
+        "noise_low": 0.8,
+        "test_episodes": 16,
+        "test_seed": 300,
+        "train_episodes": 64,
+        "train_seed": 100,
+        "validation_episodes": 16,
+        "validation_seed": 200
+      },
+      "schema_version": 1
+    },
+    "training_seed": 0
+  },
+  "rn": {
+    "loss_aversion": null,
+    "reward_mode": "profit",
+    "setting": "rn",
+    "shared": {
+      "agent_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "behavior": {
+        "gain_curvature": 0.88,
+        "heterogeneous_lambdas": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "homogeneous_lambdas": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "loss_curvature": 0.88,
+        "money_scale": 1.0,
+        "reference_price": 0.2
+      },
+      "dt_hours": 1.0,
+      "evaluation": {
+        "assignment_check_seed": 0,
+        "cyclic_assignments": [
+          [
+            3.0,
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            3.0,
+            1.0
+          ]
+        ],
+        "training_seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      "learner": {
+        "actor_lr": 0.0003,
+        "batch_size": 128,
+        "critic_lr": 0.001,
+        "exploration_decay_fraction": 0.8,
+        "exploration_end": 0.03,
+        "exploration_start": 0.15,
+        "gamma": 1.0,
+        "gradient_cap": 10.0,
+        "hidden_sizes": [
+          32,
+          32
+        ],
+        "replay_capacity": 20000,
+        "target_rate": 0.005,
+        "training_episodes": 2000,
+        "updates_per_agent_step": 1,
+        "warmup_steps": 256
+      },
+      "market": {
+        "grid_buy": 0.3,
+        "grid_sell": 0.1
+      },
+      "name": "three-prosumer-pt-marl-mvp",
+      "periods": 6,
+      "profiles": {
+        "demand_kwh": 1.0,
+        "pv_kwh": 3.0,
+        "pv_periods": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "reproducibility": {
+        "deterministic": true,
+        "device": "cpu",
+        "threads": 1
+      },
+      "scenarios": {
+        "fixture_seed": 400,
+        "noise_high": 1.2,
+        "noise_low": 0.8,
+        "test_episodes": 16,
+        "test_seed": 300,
+        "train_episodes": 64,
+        "train_seed": 100,
+        "validation_episodes": 16,
+        "validation_seed": 200
+      },
+      "schema_version": 1
+    },
+    "training_seed": 0
+  }
+}
