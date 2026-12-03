@@ -1,0 +1,778 @@
+{
+  "classification": "physical and monetary market ledger",
+  "config_sha256": "228c06c390af176c260d4b8a42fa1b07c0a9da9c58bdd0d4c548d4a1b65a5b73",
+  "periods": [
+    {
+      "clearing": {
+        "fills": [
+          {
+            "buyer_id": "B",
+            "fill_id": 1,
+            "price": 0.2,
+            "quantity_kwh": 1.0,
+            "seller_id": "A"
+          }
+        ],
+        "residual_buys": [
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "residual_sells": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": -1.0
+          }
+        ],
+        "submitted_buys": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "submitted_sells": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": -2.0
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "agent_id": "A",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": -2.0,
+          "pv_kwh": 3.0,
+          "quote_fraction": 0.3,
+          "quote_price": 0.16
+        },
+        {
+          "agent_id": "B",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.7,
+          "quote_price": 0.24
+        },
+        {
+          "agent_id": "C",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.1,
+          "quote_price": 0.12000000000000001
+        }
+      ],
+      "p2p_kwh": 1.0,
+      "period": 1,
+      "scenario_id": "walkthrough-000",
+      "settlements": [
+        {
+          "agent_id": "A",
+          "benefit": 0.10000000000000003,
+          "eligible": true,
+          "grid_export_kwh": 1.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": 0.2,
+          "net_quantity_kwh": -2.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.2,
+          "p2p_sold_kwh": 1.0,
+          "participated": true,
+          "profit": 0.30000000000000004
+        },
+        {
+          "agent_id": "B",
+          "benefit": 0.09999999999999998,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 1.0,
+          "p2p_payments": 0.2,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": true,
+          "profit": -0.2
+        },
+        {
+          "agent_id": "C",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 1.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": -0.3
+        }
+      ],
+      "split": "walkthrough",
+      "tie_order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "total_benefit": 0.2,
+      "total_profit": -0.19999999999999996
+    },
+    {
+      "clearing": {
+        "fills": [],
+        "residual_buys": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "residual_sells": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": -2.0
+          }
+        ],
+        "submitted_buys": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "submitted_sells": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": -2.0
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "agent_id": "A",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.3,
+          "quote_price": 0.16
+        },
+        {
+          "agent_id": "B",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": -2.0,
+          "pv_kwh": 3.0,
+          "quote_fraction": 0.7,
+          "quote_price": 0.24
+        },
+        {
+          "agent_id": "C",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.1,
+          "quote_price": 0.12000000000000001
+        }
+      ],
+      "p2p_kwh": 0.0,
+      "period": 2,
+      "scenario_id": "walkthrough-000",
+      "settlements": [
+        {
+          "agent_id": "A",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 1.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": -0.3
+        },
+        {
+          "agent_id": "B",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 2.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": 0.2,
+          "net_quantity_kwh": -2.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": 0.2
+        },
+        {
+          "agent_id": "C",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 1.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": -0.3
+        }
+      ],
+      "split": "walkthrough",
+      "tie_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "total_benefit": 0.0,
+      "total_profit": -0.39999999999999997
+    },
+    {
+      "clearing": {
+        "fills": [
+          {
+            "buyer_id": "B",
+            "fill_id": 1,
+            "price": 0.18,
+            "quantity_kwh": 1.0,
+            "seller_id": "C"
+          },
+          {
+            "buyer_id": "A",
+            "fill_id": 2,
+            "price": 0.14,
+            "quantity_kwh": 1.0,
+            "seller_id": "C"
+          }
+        ],
+        "residual_buys": [],
+        "residual_sells": [],
+        "submitted_buys": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "submitted_sells": [
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": -2.0
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "agent_id": "A",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.3,
+          "quote_price": 0.16
+        },
+        {
+          "agent_id": "B",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.7,
+          "quote_price": 0.24
+        },
+        {
+          "agent_id": "C",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": -2.0,
+          "pv_kwh": 3.0,
+          "quote_fraction": 0.1,
+          "quote_price": 0.12000000000000001
+        }
+      ],
+      "p2p_kwh": 2.0,
+      "period": 3,
+      "scenario_id": "walkthrough-000",
+      "settlements": [
+        {
+          "agent_id": "A",
+          "benefit": 0.15999999999999998,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 1.0,
+          "p2p_payments": 0.14,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": true,
+          "profit": -0.14
+        },
+        {
+          "agent_id": "B",
+          "benefit": 0.12,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 1.0,
+          "p2p_payments": 0.18,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": true,
+          "profit": -0.18
+        },
+        {
+          "agent_id": "C",
+          "benefit": 0.12,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": 0.2,
+          "net_quantity_kwh": -2.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.32,
+          "p2p_sold_kwh": 2.0,
+          "participated": true,
+          "profit": 0.32
+        }
+      ],
+      "split": "walkthrough",
+      "tie_order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "total_benefit": 0.39999999999999997,
+      "total_profit": 0.0
+    },
+    {
+      "clearing": {
+        "fills": [
+          {
+            "buyer_id": "B",
+            "fill_id": 1,
+            "price": 0.2,
+            "quantity_kwh": 1.0,
+            "seller_id": "A"
+          }
+        ],
+        "residual_buys": [
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "residual_sells": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": -1.0
+          }
+        ],
+        "submitted_buys": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "submitted_sells": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": -2.0
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "agent_id": "A",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": -2.0,
+          "pv_kwh": 3.0,
+          "quote_fraction": 0.3,
+          "quote_price": 0.16
+        },
+        {
+          "agent_id": "B",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.7,
+          "quote_price": 0.24
+        },
+        {
+          "agent_id": "C",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.1,
+          "quote_price": 0.12000000000000001
+        }
+      ],
+      "p2p_kwh": 1.0,
+      "period": 4,
+      "scenario_id": "walkthrough-000",
+      "settlements": [
+        {
+          "agent_id": "A",
+          "benefit": 0.10000000000000003,
+          "eligible": true,
+          "grid_export_kwh": 1.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": 0.2,
+          "net_quantity_kwh": -2.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.2,
+          "p2p_sold_kwh": 1.0,
+          "participated": true,
+          "profit": 0.30000000000000004
+        },
+        {
+          "agent_id": "B",
+          "benefit": 0.09999999999999998,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 1.0,
+          "p2p_payments": 0.2,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": true,
+          "profit": -0.2
+        },
+        {
+          "agent_id": "C",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 1.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": -0.3
+        }
+      ],
+      "split": "walkthrough",
+      "tie_order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "total_benefit": 0.2,
+      "total_profit": -0.19999999999999996
+    },
+    {
+      "clearing": {
+        "fills": [],
+        "residual_buys": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "residual_sells": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": -2.0
+          }
+        ],
+        "submitted_buys": [
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "submitted_sells": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": -2.0
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "agent_id": "A",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.3,
+          "quote_price": 0.16
+        },
+        {
+          "agent_id": "B",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": -2.0,
+          "pv_kwh": 3.0,
+          "quote_fraction": 0.7,
+          "quote_price": 0.24
+        },
+        {
+          "agent_id": "C",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.1,
+          "quote_price": 0.12000000000000001
+        }
+      ],
+      "p2p_kwh": 0.0,
+      "period": 5,
+      "scenario_id": "walkthrough-000",
+      "settlements": [
+        {
+          "agent_id": "A",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 1.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": -0.3
+        },
+        {
+          "agent_id": "B",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 2.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": 0.2,
+          "net_quantity_kwh": -2.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": 0.2
+        },
+        {
+          "agent_id": "C",
+          "benefit": 0.0,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 1.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": false,
+          "profit": -0.3
+        }
+      ],
+      "split": "walkthrough",
+      "tie_order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "total_benefit": 0.0,
+      "total_profit": -0.39999999999999997
+    },
+    {
+      "clearing": {
+        "fills": [
+          {
+            "buyer_id": "B",
+            "fill_id": 1,
+            "price": 0.18,
+            "quantity_kwh": 1.0,
+            "seller_id": "C"
+          },
+          {
+            "buyer_id": "A",
+            "fill_id": 2,
+            "price": 0.14,
+            "quantity_kwh": 1.0,
+            "seller_id": "C"
+          }
+        ],
+        "residual_buys": [],
+        "residual_sells": [],
+        "submitted_buys": [
+          {
+            "agent_id": "B",
+            "price": 0.24,
+            "quantity_kwh": 1.0
+          },
+          {
+            "agent_id": "A",
+            "price": 0.16,
+            "quantity_kwh": 1.0
+          }
+        ],
+        "submitted_sells": [
+          {
+            "agent_id": "C",
+            "price": 0.12000000000000001,
+            "quantity_kwh": -2.0
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "agent_id": "A",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.3,
+          "quote_price": 0.16
+        },
+        {
+          "agent_id": "B",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": 1.0,
+          "pv_kwh": 0.0,
+          "quote_fraction": 0.7,
+          "quote_price": 0.24
+        },
+        {
+          "agent_id": "C",
+          "demand_kwh": 1.0,
+          "net_quantity_kwh": -2.0,
+          "pv_kwh": 3.0,
+          "quote_fraction": 0.1,
+          "quote_price": 0.12000000000000001
+        }
+      ],
+      "p2p_kwh": 2.0,
+      "period": 6,
+      "scenario_id": "walkthrough-000",
+      "settlements": [
+        {
+          "agent_id": "A",
+          "benefit": 0.15999999999999998,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 1.0,
+          "p2p_payments": 0.14,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": true,
+          "profit": -0.14
+        },
+        {
+          "agent_id": "B",
+          "benefit": 0.12,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": -0.3,
+          "net_quantity_kwh": 1.0,
+          "p2p_bought_kwh": 1.0,
+          "p2p_payments": 0.18,
+          "p2p_receipts": 0.0,
+          "p2p_sold_kwh": 0.0,
+          "participated": true,
+          "profit": -0.18
+        },
+        {
+          "agent_id": "C",
+          "benefit": 0.12,
+          "eligible": true,
+          "grid_export_kwh": 0.0,
+          "grid_import_kwh": 0.0,
+          "grid_only_profit": 0.2,
+          "net_quantity_kwh": -2.0,
+          "p2p_bought_kwh": 0.0,
+          "p2p_payments": 0.0,
+          "p2p_receipts": 0.32,
+          "p2p_sold_kwh": 2.0,
+          "participated": true,
+          "profit": 0.32
+        }
+      ],
+      "split": "walkthrough",
+      "tie_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "total_benefit": 0.39999999999999997,
+      "total_profit": 0.0
+    }
+  ],
+  "scenario_id": "walkthrough-000",
+  "scenario_manifest_sha256": "4d33b5bde04fa59fb0677ec6ca74f1b8ea04e6f5abac51fe22d855efb0223b1c",
+  "schema_version": 1,
+  "tariffs": {
+    "grid_buy": 0.3,
+    "grid_sell": 0.1
+  },
+  "terminated": true
+}

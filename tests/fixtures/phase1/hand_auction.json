@@ -1,0 +1,14 @@
+{
+  "classification": "hand-calculated acceptance fixture; not a learned policy",
+  "quantities_kwh": {"A": -2.0, "B": 1.0, "C": 1.0},
+  "quote_fractions": {"A": 0.3, "B": 0.7, "C": 0.1},
+  "tie_order": ["A", "B", "C"],
+  "expected": {
+    "fill": {"buyer_id": "B", "seller_id": "A", "quantity_kwh": 1.0, "price": 0.2},
+    "profits": [0.3, -0.2, -0.3],
+    "grid_only_profits": [0.2, -0.3, -0.3],
+    "benefits": [0.1, 0.1, 0.0],
+    "grid_imports_kwh": [0.0, 0.0, 1.0],
+    "grid_exports_kwh": [1.0, 0.0, 0.0]
+  }
+}

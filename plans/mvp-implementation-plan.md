@@ -2,7 +2,7 @@
 
 **Goal:** demonstrate the complete learning-and-trading loop and compare three behavioral settings under identical market conditions. A correct, explainable demo is the target; findings remain preliminary.
 
-**Status:** Phase 0 is implemented and validated (configuration, seed streams, frozen scenarios and provenance). Phases 1-5 remain planned; no auction, training or experimental results exist yet. See `docs/demo-contract.md` and `docs/phase0-validation.md`. Research sources remain in `docs/`.
+**Status:** Phases 0-1 are implemented and validated: configuration, frozen inputs, double auction, grid settlement, environment API and auditable ledgers. Phases 2-5 remain planned; no learned policies, PT rewards or behavioral experiments exist yet. See `docs/demo-contract.md` and `docs/phase1-validation.md`. Research sources remain in `docs/`.
 
 **Scope:** three synthetic prosumers, six hourly periods, price-only bidding, midpoint double auction, grid fallback, one DA-MADDPG-style learner, and an offline report. Defer storage, flexible demand, networks, fees/losses, real data, heterogeneous references, empirical calibration, external baselines, algorithm swaps and paper-scale experiments.
 
@@ -97,18 +97,18 @@ flowchart LR
 
 **To do**
 
-- [ ] Implement pure order construction, clearing and settlement functions.
-- [ ] Add `reset(scenario_id)` / `step(action_dict)` returning local observations, individual cash and terminal flags.
-- [ ] Log orders/fills/residuals; create fixed-quote fixtures and an annotated six-period trace.
+- [x] Implement pure order construction, clearing and settlement functions.
+- [x] Add `reset(scenario_id)` / `step(action_dict)` returning local observations, individual cash and terminal flags.
+- [x] Log orders/fills/residuals; create fixed-quote fixtures and an annotated six-period trace.
 
 **Deliverables:** `market.py`, ledger schema, fixtures and walkthrough trace. Fixed quotes are test tools, not additional experimental baselines.
 
 **Validate / completion gate**
 
-- [ ] Fixture: A sells 2 kWh at 0.16; B/C buy 1 kWh at 0.24/0.12. Require `1 kWh @ 0.20`, A export 1 kWh, C import 1 kWh; profits `[0.30,-0.20,-0.30]`, grid-only profits `[0.20,-0.30,-0.30]`, benefits `[0.10,0.10,0]`.
-- [ ] Test equal quotes/ties, partial/multiple fills, empty/one-sided books and no crossing.
-- [ ] Across 1,000 seeded random clearings, verify conservation, no overfills, bounded prices, P2P cash cancellation and `S_i>=-1e-8`.
-- [ ] Hand arithmetic agrees within `1e-8`; repeated inputs/ties reproduce ledgers; six steps terminate correctly.
+- [x] Fixture: A sells 2 kWh at 0.16; B/C buy 1 kWh at 0.24/0.12. Require `1 kWh @ 0.20`, A export 1 kWh, C import 1 kWh; profits `[0.30,-0.20,-0.30]`, grid-only profits `[0.20,-0.30,-0.30]`, benefits `[0.10,0.10,0]`.
+- [x] Test equal quotes/ties, partial/multiple fills, empty/one-sided books and no crossing.
+- [x] Across 1,000 seeded random clearings, verify conservation, no overfills, bounded prices, P2P cash cancellation and `S_i>=-1e-8`.
+- [x] Hand arithmetic agrees within `1e-8`; repeated inputs/ties reproduce ledgers; six steps terminate correctly.
 
 ### Phase 2: connect risk-neutral MARL
 

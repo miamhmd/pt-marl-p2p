@@ -1,15 +1,16 @@
-# Phase 0 demo contract
+# MVP demo contract (phases 0-1)
 
 ## Implementation status
 
-| Implemented in Phase 0 | Deferred to later phases |
+| Implemented through Phase 1 | Deferred to later phases |
 |---|---|
-| Strict immutable config, RN/HOM/HET definitions, paired seed streams | Auction and cash settlement (1) |
-| Frozen physical scenarios and tie orders, reproducibility manifests | Actor/critic networks and training (2) |
-| Clean-install instructions and validation tests | PT reward calculations (3), comparisons (4), report (5) |
+| Strict config, RN/HOM/HET definitions, paired seed streams | Actor/critic networks and training (2) |
+| Frozen scenarios, tie orders, provenance, auction and grid settlement | PT reward calculations (3) |
+| Environment API, deterministic ledgers, fixed-quote walkthrough and tests | Behavioral comparisons (4), meeting report (5) |
 
-No market or learning result is claimed. This is a synthetic six-period,
-price-only demonstration, without storage or realistic solar geography.
+Market examples are executed fixed-quote validation fixtures, not learned-policy
+or behavioral results. This is a synthetic six-period, price-only demonstration,
+without storage or realistic solar geography.
 
 ## Frozen comparison
 
@@ -87,15 +88,15 @@ hashes. Manifests live in ignored `runs/`; they are provenance, not experiment r
 The environment and RNG helpers are ready for future checkpoint code, which is
 not part of Phase 0.
 
-## Meeting walkthrough (designed, not executable market output)
+## Meeting walkthrough (market executable; learning remains planned)
 
 1. Print the contract and inspect the six-period table: each prosumer switches
    roles and has equal base endowment. Show identical physical hashes for all modes.
-2. Explain the **Phase 1 acceptance fixture** for period 1: A offers 2 kWh at 0.16,
+2. Run the **Phase 1 acceptance fixture** for period 1: A offers 2 kWh at 0.16,
    B bids 1 at 0.24, C bids 1 at 0.12. Expected fill: 1 kWh A->B at 0.20; A exports
    1 to the grid and C imports 1. Expected cash is `[0.30,-0.20,-0.30]`; grid-only
    cash `[0.20,-0.30,-0.30]`; savings `[0.10,0.10,0]`. These are hand calculations,
-   not results from implemented clearing code.
+   independently checked against the implemented clearing/settlement functions.
 3. Trace the planned observation -> quote -> midpoint fill -> cash -> reference
    -> reward -> replay -> update path in the plan's architecture diagram. At fixed
    actions, preferences change rewards, never energy/cash settlement directly.
@@ -112,4 +113,7 @@ not part of Phase 0.
 - [x] Print the three-agent/three-setting contract and write local provenance.
 
 Validation commands and observed results are recorded in `docs/phase0-validation.md`.
-Phase 1 must remain unstarted when committing this phase.
+That historical record covers Phase 0. Phase 1's completed auction/environment
+checks are recorded in `docs/phase1-validation.md`; the executable six-period trace
+and ledger fields are documented in `docs/market-walkthrough.md` and
+`docs/market-ledger-schema.md`. Phase 2 remains unstarted.

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pt-marl"
 version = "0.1.0"
-description = "Three-prosumer PT-MARL demonstration (Phase 0 contract)"
+description = "Three-prosumer PT-MARL demonstration"
 requires-python = ">=3.11,<3.12"
 dependencies = ["numpy==2.4.6", "torch==2.15.0+cpu", "PyYAML==6.0.4", "matplotlib==3.11.2"]
 

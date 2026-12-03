@@ -1,0 +1,7 @@
+scenario_id,split,period,fill_id,buyer_id,seller_id,quantity_kwh,price
+walkthrough-000,walkthrough,1,1,B,A,1.0,0.2
+walkthrough-000,walkthrough,3,1,B,C,1.0,0.18
+walkthrough-000,walkthrough,3,2,A,C,1.0,0.14
+walkthrough-000,walkthrough,4,1,B,A,1.0,0.2
+walkthrough-000,walkthrough,6,1,B,C,1.0,0.18
+walkthrough-000,walkthrough,6,2,A,C,1.0,0.14
