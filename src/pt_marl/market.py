@@ -316,7 +316,10 @@ class MarketEnv:
         self._ledger.append(record)
         self._period += 1
         terminated = self._period == self.config.periods
-        info = {"ledger": record.to_dict(), "next_quantities_kwh": self._quantities()}
+        next_ties = (tuple(self.config.agent_ids[index] for index in ties[self._period])
+                     if not terminated else self.config.agent_ids)
+        info = {"ledger": record.to_dict(), "next_quantities_kwh": self._quantities(),
+                "next_tie_order": next_ties}
         return self._observations(), {row.agent_id: row.profit for row in settlements}, terminated, info
 
     def trace(self):

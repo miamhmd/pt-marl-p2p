@@ -1,16 +1,16 @@
-# MVP demo contract (phases 0-1)
+# MVP demo contract (phases 0-2)
 
 ## Implementation status
 
-| Implemented through Phase 1 | Deferred to later phases |
+| Implemented through Phase 2 | Deferred to later phases |
 |---|---|
-| Strict config, RN/HOM/HET definitions, paired seed streams | Actor/critic networks and training (2) |
-| Frozen scenarios, tie orders, provenance, auction and grid settlement | PT reward calculations (3) |
-| Environment API, deterministic ledgers, fixed-quote walkthrough and tests | Behavioral comparisons (4), meeting report (5) |
+| Frozen config/scenarios, paired RNGs, auction and grid settlement | PT reward calculations (3) |
+| Local actors, order-book critics, RN replay/updates and checkpoints | Behavioral comparisons (4) |
+| Market/update traces, validation-only RN pilot, tests and logs | Meeting report (5) |
 
-Market examples are executed fixed-quote validation fixtures, not learned-policy
-or behavioral results. This is a synthetic six-period, price-only demonstration,
-without storage or realistic solar geography.
+The fixed-quote market examples and seed-0 RN pilot are executable. Neither is a
+PT/heterogeneity experiment. The model remains a synthetic six-period, price-only
+demonstration without storage or realistic solar geography.
 
 ## Frozen comparison
 
@@ -24,7 +24,7 @@ without storage or realistic solar geography.
   nonnegative grid-relative savings or TD errors. Lambda 1 under PT is not RN.
 - Grid buy/sell are 0.30/0.10. Observations and quote bounds are fixed in the plan;
   `gamma=1`, true terminal after period 6. Optimizer/network/budget defaults are
-  encoded in YAML for later implementation, not executed in Phase 0.
+  encoded in YAML and used by the Phase 2 RN learner.
 - All conditions train from scratch with identical paired initialization,
   training-scenario sequence, exploration and replay-index streams. Planned
   training seeds are `[0,1,2]`; two seed-0 cyclic lambda checks give 11 planned runs.
@@ -85,10 +85,11 @@ deterministic algorithms and sets one CPU thread. A requested run manifest recor
 the resolved config/settings, input hashes, seed mapping, Python/package/platform/
 thread details, CPU build, Git commit, dirty tracked diff hash and untracked-file
 hashes. Manifests live in ignored `runs/`; they are provenance, not experiment results.
-The environment and RNG helpers are ready for future checkpoint code, which is
-not part of Phase 0.
+Phase 2 checkpoints additionally retain all live/target networks, optimizer states,
+joint replay, episode position/history, exploration budget and explicit/global RNG
+states. Continuation is supported at episode boundaries, not mid-episode.
 
-## Meeting walkthrough (market executable; learning remains planned)
+## Meeting walkthrough (RN learning executable; PT comparisons remain planned)
 
 1. Print the contract and inspect the six-period table: each prosumer switches
    roles and has equal base endowment. Show identical physical hashes for all modes.
@@ -97,11 +98,12 @@ not part of Phase 0.
    1 to the grid and C imports 1. Expected cash is `[0.30,-0.20,-0.30]`; grid-only
    cash `[0.20,-0.30,-0.30]`; savings `[0.10,0.10,0]`. These are hand calculations,
    independently checked against the implemented clearing/settlement functions.
-3. Trace the planned observation -> quote -> midpoint fill -> cash -> reference
-   -> reward -> replay -> update path in the plan's architecture diagram. At fixed
-   actions, preferences change rewards, never energy/cash settlement directly.
-4. Show HOM's exact mean match and the later HET-HOM comparison. Actual reward
-   curves, policies, welfare effects and significance claims await later phases.
+3. Inspect the actual observation -> quote -> midpoint fill -> cash -> replay ->
+   critic/actor update trace. RN uses cash directly; stored references are unused.
+   PT reward transformation is still planned and will not change settlement.
+4. Show the RN pilot learning curve and paired initial/final validation results,
+   then explain HOM's mean match and the future HET-HOM comparison. One seed's RN
+   improvement does not establish behavioral effects or statistical significance.
 
 ## Phase 0 acceptance
 
@@ -116,4 +118,5 @@ Validation commands and observed results are recorded in `docs/phase0-validation
 That historical record covers Phase 0. Phase 1's completed auction/environment
 checks are recorded in `docs/phase1-validation.md`; the executable six-period trace
 and ledger fields are documented in `docs/market-walkthrough.md` and
-`docs/market-ledger-schema.md`. Phase 2 remains unstarted.
+`docs/market-ledger-schema.md`. Phase 2's learner and validation are documented in
+`docs/rn-learning.md` and `docs/phase2-validation.md`. Phase 3 remains unstarted.

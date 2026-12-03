@@ -1,8 +1,8 @@
 # Phase 1 market API and ledger schema
 
 This is a physical and monetary market, independent of reward preferences and
-policies. Phase 1 provides fixed-quote validation examples; no learned policies or
-PT rewards are implemented. Inputs use kWh, quotes use currency/kWh, and all cash
+policies. Phase 1 provides fixed-quote validation examples; Phase 2 adds RN learning
+as documented in `rn-learning.md`. PT rewards remain deferred. Inputs use kWh, quotes use currency/kWh, and all cash
 fields use the configured currency. Do not multiply scenario energy by the
 one-hour period again.
 
@@ -48,8 +48,10 @@ export_ledger(env, "runs/phase1/walkthrough")
   leave period and ledger unchanged. Returned observations/audit dictionaries do
   not alias internal state.
 - `audit_info['ledger']` contains the just-cleared period;
-  `audit_info['next_quantities_kwh']` exposes exact next quantities for later
-  centralized target construction. This is **privileged training/debug data**;
+  `audit_info['next_quantities_kwh']` and `audit_info['next_tie_order']` expose exact
+  next quantities and the saved next-period priority for Phase 2 target-book
+  reconstruction. Terminal next quantities are zero with a dummy A/B/C ordering.
+  These additions do not change clearing or serialized ledgers. This is **privileged training/debug data**;
   local actor execution must consume only that agent's observation.
 - `env.ledger` is a tuple of immutable `PeriodLedger` records. `env.trace()` returns
   a fresh serialization of the current episode, including partial episodes.

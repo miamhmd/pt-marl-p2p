@@ -1,3 +1,3 @@
-"""MVP phases 0-1: frozen inputs and an auditable market; no learner yet."""
+"""MVP phases 0-2: frozen inputs, auditable market and risk-neutral learning."""
 
 __version__ = "0.1.0"

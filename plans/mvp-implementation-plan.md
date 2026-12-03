@@ -2,7 +2,7 @@
 
 **Goal:** demonstrate the complete learning-and-trading loop and compare three behavioral settings under identical market conditions. A correct, explainable demo is the target; findings remain preliminary.
 
-**Status:** Phases 0-1 are implemented and validated: configuration, frozen inputs, double auction, grid settlement, environment API and auditable ledgers. Phases 2-5 remain planned; no learned policies, PT rewards or behavioral experiments exist yet. See `docs/demo-contract.md` and `docs/phase1-validation.md`. Research sources remain in `docs/`.
+**Status:** Phases 0-2 are implemented and validated: frozen inputs, auditable market, risk-neutral DA-MADDPG training, resumable checkpoints and a seed-0 validation pilot. Phases 3-5 remain planned; no PT reward adapter or behavioral comparison is implemented yet. See `docs/demo-contract.md` and `docs/phase2-validation.md`. Research sources remain in `docs/`.
 
 **Scope:** three synthetic prosumers, six hourly periods, price-only bidding, midpoint double auction, grid fallback, one DA-MADDPG-style learner, and an offline report. Defer storage, flexible demand, networks, fees/losses, real data, heterogeneous references, empirical calibration, external baselines, algorithm swaps and paper-scale experiments.
 
@@ -116,18 +116,18 @@ flowchart LR
 
 **To do**
 
-- [ ] Implement the specified networks, replay, targets and updates; connect RN monetary rewards.
-- [ ] Add CPU checkpoint save/load and a sampled-transition trace: quote -> cash -> target -> critic loss/actor gradient.
-- [ ] Run a smoke test and full seed-0 RN training/evaluation.
+- [x] Implement the specified networks, replay, targets and updates; connect RN monetary rewards.
+- [x] Add CPU checkpoint save/load and a sampled-transition trace: quote -> cash -> target -> critic loss/actor gradient.
+- [x] Run a smoke test and full seed-0 RN training/evaluation.
 
 **Deliverables:** `marl.py`, trainer, checkpoint, learning logs and update trace.
 
 **Validate / completion gate**
 
-- [ ] Check Bellman targets, terminal masks, rebuilt next books, target initialization and soft updates.
-- [ ] Intended networks receive gradients; unrelated actors do not. Intended parameters change; losses/actions remain finite.
-- [ ] With fixed opposing quotes and sufficient supply, an active pricing learner achieves cash within 5% of the attainable cash range of a dense quote-grid best response.
-- [ ] Reloaded actors reproduce quotes; evaluation changes no learner state. Report self-play performance without requiring equilibrium or a favorable outcome.
+- [x] Check Bellman targets, terminal masks, rebuilt next books, target initialization and soft updates.
+- [x] Intended networks receive gradients; unrelated actors do not. Intended parameters change; losses/actions remain finite.
+- [x] With fixed opposing quotes and sufficient supply, an active pricing learner achieves cash within 5% of the attainable cash range of a dense quote-grid best response.
+- [x] Reloaded actors reproduce quotes; evaluation changes no learner state. Report self-play performance without requiring equilibrium or a favorable outcome.
 
 ### Phase 3: integrate homogeneous and heterogeneous PT
 

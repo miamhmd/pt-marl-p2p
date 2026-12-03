@@ -1,12 +1,12 @@
 # Three-prosumer PT-MARL MVP
 
-Phases 0-1 implement the experiment contract, validated configuration, independent
-RNG streams, frozen scenarios, double auction, grid settlement and an auditable
-six-period environment. Learned policies, PT rewards, comparative experiments and
-the meeting report are **not implemented yet**.
+Phases 0-2 implement the frozen experiment contract, auditable six-period market,
+and CPU risk-neutral DA-MADDPG training with resumable checkpoints and frozen
+validation evaluation. PT rewards, behavioral comparisons and the meeting report
+are **not implemented yet**.
 
 The active plan is [plans/mvp-implementation-plan.md](plans/mvp-implementation-plan.md).
-All phases use `feat/pt-marl-mvp` with separate commits; Phase 2 remains unstarted.
+All phases use `feat/pt-marl-mvp` with separate commits; Phase 3 remains unstarted.
 
 ## Install and verify (Linux x86_64 CPU)
 
@@ -61,3 +61,22 @@ See the [annotated walkthrough](docs/market-walkthrough.md),
 [Phase 1 validation record](docs/phase1-validation.md).
 The [demo contract](docs/demo-contract.md) records implemented scope and the
 unchanged scientific assumptions.
+
+## Train and inspect the Phase 2 RN learner
+
+```bash
+.venv/bin/python -m pt_marl.validate_pricing --steps 2000 --seed 0
+.venv/bin/python -m pt_marl.train --seed 0 --episodes 50 --output runs/phase2/smoke-new
+.venv/bin/python -m pt_marl.train --seed 0 --episodes 2000 --output runs/phase2/rn-seed0-new
+.venv/bin/python scripts/plot_rn_pilot.py runs/phase2/rn-seed0-new
+```
+
+Use a fresh output directory. The trainer records monetary learning logs, a first
+update trace, complete episode-boundary checkpoints, and initial/final ledgers on
+the 16 **validation** scenarios. The pricing checks validate buyer/seller learning
+against fixed counterparties; they are not additional behavioral baselines.
+
+See [RN learning and resume instructions](docs/rn-learning.md) and the
+[Phase 2 validation record](docs/phase2-validation.md). The completed seed-0 pilot
+is stored locally under ignored `runs/phase2/rn-seed0/`. Its training diagnostic
+does not establish convergence or the effect of PT/heterogeneity.
