@@ -2,7 +2,7 @@
 
 **Goal:** demonstrate the complete learning-and-trading loop and compare three behavioral settings under identical market conditions. A correct, explainable demo is the target; findings remain preliminary.
 
-**Status:** Phases 0-2 are implemented and validated: frozen inputs, auditable market, risk-neutral DA-MADDPG training, resumable checkpoints and a seed-0 validation pilot. Phases 3-5 remain planned; no PT reward adapter or behavioral comparison is implemented yet. See `docs/demo-contract.md` and `docs/phase2-validation.md`. Research sources remain in `docs/`.
+**Status:** Phases 0-3 are implemented and validated: frozen inputs, auditable market, DA-MADDPG with RN/HOM/HET rewards, resumable checkpoints, common-preference scoring and matched seed-0 validation pilots. Phases 4-5 remain planned; multi-seed test comparisons and the meeting report are not implemented yet. See `docs/demo-contract.md` and `docs/phase3-validation.md`. Research sources remain in `docs/`.
 
 **Scope:** three synthetic prosumers, six hourly periods, price-only bidding, midpoint double auction, grid fallback, one DA-MADDPG-style learner, and an offline report. Defer storage, flexible demand, networks, fees/losses, real data, heterogeneous references, empirical calibration, external baselines, algorithm swaps and paper-scale experiments.
 
@@ -135,18 +135,20 @@ flowchart LR
 
 **To do**
 
-- [ ] Implement reference/PT functions and RN/HOM/HET adapters in the same trainer.
-- [ ] Log `pi,R,x,lambda,r_learning` separately; add common-preference offline scoring.
-- [ ] Run seed-0 pilots for all settings; produce PT curves and worked gain/loss examples.
+- [x] Implement reference/PT functions and RN/HOM/HET adapters in the same trainer.
+- [x] Log `pi,R,x,lambda,r_learning` separately; add common-preference offline scoring.
+- [x] Run seed-0 pilots for all settings; produce PT curves and worked gain/loss examples.
 
 **Deliverables:** `preferences.py`, resolved configs, pilot checkpoints, utility figure and examples.
 
 **Validate / completion gate**
 
-- [ ] Check zero/positive/negative utility and continuity; require `v(-1)=-lambda`, `v(1)=1`.
-- [ ] Zero-reference fixture with curvature/lambda all 1 reproduces RN rewards/training. HET `[2,2,2]` reproduces HOM with identical RNG streams.
-- [ ] Fixed actions produce identical market ledgers across modes; only the reward adapter changes.
-- [ ] Report per-agent gain/loss exposure. Diagnose absent losses on training/validation data before proceeding and identify affected agents explicitly.
+- [x] Check zero/positive/negative utility and continuity; require `v(-1)=-lambda`, `v(1)=1`.
+- [x] Zero-reference fixture with curvature/lambda all 1 reproduces RN rewards/training. HET `[2,2,2]` reproduces HOM with identical RNG streams.
+- [x] Fixed actions produce identical market ledgers across modes; only the reward adapter changes.
+- [x] Report per-agent gain/loss exposure. Diagnose absent losses on training/validation data before proceeding and identify affected agents explicitly.
+
+Validation commands, pilot outcomes and exposure diagnostics: `docs/phase3-validation.md`.
 
 ### Phase 4: run the controlled comparison
 

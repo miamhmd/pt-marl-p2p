@@ -1,16 +1,17 @@
-# MVP demo contract (phases 0-2)
+# MVP demo contract (phases 0-3)
 
 ## Implementation status
 
-| Implemented through Phase 2 | Deferred to later phases |
+| Implemented through Phase 3 | Deferred to later phases |
 |---|---|
-| Frozen config/scenarios, paired RNGs, auction and grid settlement | PT reward calculations (3) |
-| Local actors, order-book critics, RN replay/updates and checkpoints | Behavioral comparisons (4) |
-| Market/update traces, validation-only RN pilot, tests and logs | Meeting report (5) |
+| Frozen config/scenarios, paired RNGs, auction and grid settlement | Multi-seed test comparisons and assignment checks (4) |
+| Local actors, order-book critics, RN/HOM/HET rewards and checkpoints | Full price, participation and distribution metrics (4) |
+| Market/reward/update audits, seed-0 validation pilots, common PT scoring | Meeting report (5) |
 
-The fixed-quote market examples and seed-0 RN pilot are executable. Neither is a
-PT/heterogeneity experiment. The model remains a synthetic six-period, price-only
-demonstration without storage or realistic solar geography.
+The fixed-quote market examples and all three seed-0 pilots are executable. Pilot
+results remain preliminary; the controlled multi-seed test comparison is pending.
+The model remains a synthetic six-period, price-only demonstration without storage
+or realistic solar geography.
 
 ## Frozen comparison
 
@@ -20,13 +21,14 @@ demonstration without storage or realistic solar geography.
 - All settings inherit the exact same config. `MVPConfig.resolve_setting()` adds
   only setting name, reward mode and lambdas (plus a shared training seed).
 - PT curvature is 0.88 on each side, common reference price 0.20, money scale 1.
-  The future reward adapter uses relative cash `x=(pi-(-0.20*q))/1`, not
+  The reward adapter uses relative cash `x=(pi-(-0.20*q))/1`, not
   nonnegative grid-relative savings or TD errors. Lambda 1 under PT is not RN.
 - Grid buy/sell are 0.30/0.10. Observations and quote bounds are fixed in the plan;
   `gamma=1`, true terminal after period 6. Optimizer/network/budget defaults are
-  encoded in YAML and used by the Phase 2 RN learner.
+  encoded in YAML and shared by all three learner settings.
 - All conditions train from scratch with identical paired initialization,
-  training-scenario sequence, exploration and replay-index streams. Planned
+  training-scenario sequence, exploration and replay-index streams. Seed-0 pilots
+  verify these controls. Planned Phase 4
   training seeds are `[0,1,2]`; two seed-0 cyclic lambda checks give 11 planned runs.
 
 ## Physical inputs and tie orders
@@ -89,7 +91,7 @@ Phase 2 checkpoints additionally retain all live/target networks, optimizer stat
 joint replay, episode position/history, exploration budget and explicit/global RNG
 states. Continuation is supported at episode boundaries, not mid-episode.
 
-## Meeting walkthrough (RN learning executable; PT comparisons remain planned)
+## Architecture walkthrough (seed-0 pilots executable; final demo remains planned)
 
 1. Print the contract and inspect the six-period table: each prosumer switches
    roles and has equal base endowment. Show identical physical hashes for all modes.
@@ -99,11 +101,12 @@ states. Continuation is supported at episode boundaries, not mid-episode.
    cash `[0.20,-0.30,-0.30]`; savings `[0.10,0.10,0]`. These are hand calculations,
    independently checked against the implemented clearing/settlement functions.
 3. Inspect the actual observation -> quote -> midpoint fill -> cash -> replay ->
-   critic/actor update trace. RN uses cash directly; stored references are unused.
-   PT reward transformation is still planned and will not change settlement.
-4. Show the RN pilot learning curve and paired initial/final validation results,
-   then explain HOM's mean match and the future HET-HOM comparison. One seed's RN
-   improvement does not establish behavioral effects or statistical significance.
+   critic/actor update trace. RN uses cash directly; HOM/HET use individual period
+   PT values. The physical settlement is identical when bids are held fixed.
+4. Show the PT value curves and worked buyer/seller examples, then the three
+   seed-0 validation summaries with per-agent loss exposure and common-preference
+   scores. Explain HOM's mean match and the future multi-seed HET-HOM comparison.
+   One seed's outcome does not establish behavioral effects or significance.
 
 ## Phase 0 acceptance
 
@@ -119,4 +122,6 @@ That historical record covers Phase 0. Phase 1's completed auction/environment
 checks are recorded in `docs/phase1-validation.md`; the executable six-period trace
 and ledger fields are documented in `docs/market-walkthrough.md` and
 `docs/market-ledger-schema.md`. Phase 2's learner and validation are documented in
-`docs/rn-learning.md` and `docs/phase2-validation.md`. Phase 3 remains unstarted.
+`docs/rn-learning.md` and `docs/phase2-validation.md`. Phase 3's reward integration
+and pilot gates are documented in `docs/pt-learning.md` and
+`docs/phase3-validation.md`. Phases 4-5 remain unstarted.

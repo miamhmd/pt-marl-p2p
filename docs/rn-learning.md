@@ -1,5 +1,10 @@
 # Phase 2 risk-neutral learning loop
 
+This describes the Phase 2 RN implementation and its historical pilot. The current
+trainer also supports the Phase 3 fixed PT adapters, schema 2 profiles and reward
+audits; RN's numerical learning behavior is preserved. See `docs/pt-learning.md`
+for the current multi-setting CLI and checkpoint compatibility.
+
 Phase 2 connects the verified market to one CPU DA-MADDPG-style learner. Each
 prosumer has its own 5 -> 32 -> 32 -> 1 sigmoid actor and 18 -> 32 -> 32 -> 1
 critic. Actors receive only their own observation. Critics see that observation,

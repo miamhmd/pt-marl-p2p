@@ -1,12 +1,12 @@
 # Three-prosumer PT-MARL MVP
 
-Phases 0-2 implement the frozen experiment contract, auditable six-period market,
-and CPU risk-neutral DA-MADDPG training with resumable checkpoints and frozen
-validation evaluation. PT rewards, behavioral comparisons and the meeting report
-are **not implemented yet**.
+Phases 0-3 implement the frozen experiment contract, auditable six-period market,
+and CPU DA-MADDPG with RN, homogeneous PT and heterogeneous PT rewards. Seed-0
+pilots use frozen validation scenarios. The multi-seed test comparison and meeting
+report remain planned.
 
 The active plan is [plans/mvp-implementation-plan.md](plans/mvp-implementation-plan.md).
-All phases use `feat/pt-marl-mvp` with separate commits; Phase 3 remains unstarted.
+All phases use `feat/pt-marl-mvp` with separate commits; Phase 4 remains unstarted.
 
 ## Install and verify (Linux x86_64 CPU)
 
@@ -80,3 +80,26 @@ See [RN learning and resume instructions](docs/rn-learning.md) and the
 [Phase 2 validation record](docs/phase2-validation.md). The completed seed-0 pilot
 is stored locally under ignored `runs/phase2/rn-seed0/`. Its training diagnostic
 does not establish convergence or the effect of PT/heterogeneity.
+
+## Train and audit the Phase 3 reward settings
+
+```bash
+for setting in rn hom het; do
+  .venv/bin/python -m pt_marl.train --setting "$setting" --seed 0 --episodes 2000 \
+    --output "runs/phase3/$setting-seed0"
+done
+.venv/bin/python scripts/plot_pt_values.py
+.venv/bin/python scripts/validate_pt_pilots.py
+```
+
+Use fresh destinations if the saved pilots already exist; pass the corresponding
+parent to `validate_pt_pilots.py --runs`. All three runs start from identical weights
+with paired scenario/exploration/replay streams. HOM uses `[2,2,2]`, HET `[1,2,3]`;
+only the period reward adapter changes. Every policy is rescored offline under both
+common profiles. Native PT utilities are kept separate from monetary outcomes.
+
+See [PT integration and artifacts](docs/pt-learning.md) and the
+[Phase 3 validation record](docs/phase3-validation.md). Generated checkpoints,
+reward audits, validation ledgers and utility illustrations are in ignored
+`runs/phase3/`. These are preliminary single-seed diagnostics, not the Phase 4
+multi-seed held-out comparison.

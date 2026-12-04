@@ -1,4 +1,4 @@
-"""CPU risk-neutral DA-MADDPG: local actors, order-book critics, joint replay."""
+"""CPU DA-MADDPG: local actors, order-book critics, fixed behavioral rewards."""
 
 from copy import deepcopy
 from pathlib import Path
@@ -10,6 +10,7 @@ import torch
 from torch import nn
 
 from pt_marl.config import validate
+from pt_marl.preferences import RewardSpec, resolve_reward_spec
 from pt_marl.seeds import make_rng, seed_everything, seed_manifest
 
 
@@ -140,7 +141,7 @@ class JointReplay:
         self.scenario_ids[:self.size] = state["scenario_ids"]
 
 
-def transition_from_step(config, observations, actions, next_observations, cash, done, info):
+def transition_from_step(config, observations, actions, next_observations, cash, done, info, reward_spec=None):
     """Record physical float64 cash separately from float32 learning rewards."""
     ids = config.agent_ids
     ledger = info["ledger"]
@@ -149,19 +150,21 @@ def transition_from_step(config, observations, actions, next_observations, cash,
     a = np.array([actions[agent] for agent in ids], dtype=np.float32)
     ties = np.array([ids.index(agent) for agent in ledger["tie_order"]])
     monetary = np.array([cash[agent] for agent in ids], dtype=np.float64)
+    values = resolve_reward_spec(config, reward_spec=reward_spec).evaluate(monetary, q)
     return {"scenario_id": ledger["scenario_id"], "period": ledger["period"],
             "obs": np.stack([observations[agent] for agent in ids]), "actions": a,
             "quantities": q, "ties": ties, "books": encode_books(a[None], q[None], ties[None], config)[0],
-            "cash": monetary, "references": -config.behavior.reference_price*q,
-            "rewards": monetary.astype(np.float32),
+            "cash": monetary, "references": values["reference"],
+            "rewards": values["learning_reward"],
             "next_obs": np.stack([next_observations[agent] for agent in ids]),
             "next_quantities": np.array([info["next_quantities_kwh"][agent] for agent in ids]),
             "next_ties": np.array([ids.index(agent) for agent in info["next_tie_order"]]), "done": done}
 
 
 class DAMADDPG:
-    def __init__(self, config, seed=0, training_steps=None):
+    def __init__(self, config, seed=0, training_steps=None, setting=None, reward_spec=None):
         self.config, self.seed = validate(config), seed
+        self._reward_spec = resolve_reward_spec(config, setting, reward_spec)
         seed_everything(seed, config.reproducibility.threads)
         self.training_steps = (config.learner.training_episodes*config.periods
                                if training_steps is None else training_steps)
@@ -176,6 +179,14 @@ class DAMADDPG:
         self.replay = JointReplay(config.learner.replay_capacity)
         self.rngs = {name: make_rng(seed, name) for name in ("training_scenario_order", "exploration", "replay_sampling")}
         self.joint_steps, self.updates = 0, 0
+
+    @property
+    def reward_spec(self):
+        return self._reward_spec
+
+    @property
+    def setting(self):
+        return self.reward_spec.setting
 
     def exploration_std(self):
         fraction = min(1, self.joint_steps/(self.training_steps*self.config.learner.exploration_decay_fraction))
@@ -200,6 +211,10 @@ class DAMADDPG:
         return dict(zip(self.config.agent_ids, map(float, values)))
 
     def observe(self, transition):
+        expected = self.reward_spec.evaluate(transition["cash"], transition["quantities"])
+        if (not np.array_equal(expected["reference"], transition["references"])
+                or not np.array_equal(expected["learning_reward"], transition["rewards"])):
+            raise ValueError("Transition reward/profile mismatch")
         self.replay.add(transition)
         self.joint_steps += 1
 
@@ -267,7 +282,8 @@ class DAMADDPG:
         self.updates += 1
         trace = None
         if capture_trace:
-            trace = {"schema_version": 1, "classification": "risk-neutral learning update; not a PT comparison",
+            trace = {"schema_version": 2, "classification": "single-run learning update; not conclusive research evidence",
+                     "setting": self.setting, "reward_spec": self.reward_spec.to_dict(),
                      "joint_step": self.joint_steps, "update": self.updates,
                      "replay_index": int(batch["indices"][0]), "scenario_id": batch["scenario_ids"][0],
                      "period": int(batch["period"][0]), "batch_size": len(batch["indices"]),
@@ -279,7 +295,9 @@ class DAMADDPG:
                          "local_observation": batch["obs"][0, i].tolist(),
                          "executed_quote_price": self.config.market.grid_sell+float(batch["actions"][0, i])*(self.config.market.grid_buy-self.config.market.grid_sell),
                          "other_submitted_book": batch["books"][0, i].reshape(4, 3).tolist(),
-                         "cash": float(batch["cash"][0, i]), "reference_cash_unused_in_rn": float(batch["references"][0, i]),
+                         "cash": float(batch["cash"][0, i]), "reference_cash": float(batch["references"][0, i]),
+                         "x": float((batch["cash"][0, i]-batch["references"][0, i])/self.reward_spec.money_scale),
+                         "loss_aversion": None if self.reward_spec.loss_aversion is None else self.reward_spec.loss_aversion[i],
                          "learning_reward": float(batch["rewards"][0, i]),
                          "target_next_other_book": target_books[0, i].reshape(4, 3).tolist(),
                          "target_next_q": float(next_q[0, i]), "bellman_target": float(targets[0, i]),
@@ -289,7 +307,8 @@ class DAMADDPG:
     def save(self, path, trainer_state, scenario_manifest_sha256):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        state = {"schema_version": 1, "setting": "rn", "checkpoint_position": "episode_boundary",
+        state = {"schema_version": 2, "setting": self.setting, "reward_spec": self.reward_spec.to_dict(),
+                 "checkpoint_position": "episode_boundary",
                  "config": self.config.to_dict(), "seed": self.seed, "training_steps": self.training_steps,
                  "scenario_manifest_sha256": scenario_manifest_sha256, "joint_steps": self.joint_steps,
                  "updates": self.updates, "models": {name: getattr(self, name).state_dict()
@@ -306,15 +325,26 @@ class DAMADDPG:
         temporary.replace(path)
 
     @classmethod
-    def load(cls, path, config, scenario_manifest_sha256):
+    def load(cls, path, config, scenario_manifest_sha256, setting=None, reward_spec=None):
         # Our local checkpoints contain NumPy replay/RNG state as well as tensors.
         state = torch.load(path, map_location="cpu", weights_only=False)
         runtime = {"python": platform.python_version(), "numpy": np.__version__, "torch": torch.__version__}
-        if (state["schema_version"] != 1 or state["setting"] != "rn" or state["config"] != config.to_dict()
+        if (state["schema_version"] not in (1, 2) or state["config"] != config.to_dict()
                 or state["scenario_manifest_sha256"] != scenario_manifest_sha256 or state["runtime"] != runtime
                 or state["checkpoint_position"] != "episode_boundary"):
             raise ValueError("Checkpoint contract, data, runtime or position mismatch")
-        learner = cls(config, state["seed"], state["training_steps"])
+        if state["schema_version"] == 1:
+            if state["setting"] != "rn":
+                raise ValueError("Legacy checkpoint setting mismatch")
+            saved_spec = RewardSpec.from_config(config)
+        else:
+            saved_spec = RewardSpec.from_dict(state["reward_spec"])
+        if state["setting"] != saved_spec.setting:
+            raise ValueError("Checkpoint reward profile mismatch")
+        if setting is not None or reward_spec is not None:
+            if resolve_reward_spec(config, setting, reward_spec) != saved_spec:
+                raise ValueError("Checkpoint reward profile mismatch; cross-setting resume is prohibited")
+        learner = cls(config, state["seed"], state["training_steps"], reward_spec=saved_spec)
         for name, weights in state["models"].items():
             getattr(learner, name).load_state_dict(weights)
         for optimizers, saved in ((learner.actor_optimizers, state["actor_optimizers"]),
