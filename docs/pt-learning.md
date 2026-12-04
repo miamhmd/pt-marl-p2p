@@ -97,5 +97,6 @@ loss penalty even though it may have learned from losses during training.
 
 Phase 3 supplies seed-0 pilots, not evidence of population effects or convergence.
 The architecture is deliberately finite-horizon, synthetic and price-only.
-Phase 4 adds the planned paired seeds/test evaluation, assignment checks and full
-price, participation and distribution metrics; Phase 5 packages the meeting report.
+Phase 4's implemented paired seeds/test evaluation, assignment checks and full
+price, participation and distribution metrics are documented in
+`docs/controlled-comparison.md`. Phase 5 packages the meeting report.

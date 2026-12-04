@@ -1,12 +1,11 @@
 # Three-prosumer PT-MARL MVP
 
-Phases 0-3 implement the frozen experiment contract, auditable six-period market,
-and CPU DA-MADDPG with RN, homogeneous PT and heterogeneous PT rewards. Seed-0
-pilots use frozen validation scenarios. The multi-seed test comparison and meeting
-report remain planned.
+Phases 0-4 implement the frozen experiment contract, auditable six-period market,
+CPU DA-MADDPG with RN/HOM/HET rewards, and the controlled three-seed test comparison
+with two cyclic assignment checks. The meeting report remains planned.
 
 The active plan is [plans/mvp-implementation-plan.md](plans/mvp-implementation-plan.md).
-All phases use `feat/pt-marl-mvp` with separate commits; Phase 4 remains unstarted.
+All phases use `feat/pt-marl-mvp` with separate commits; Phase 5 remains unstarted.
 
 ## Install and verify (Linux x86_64 CPU)
 
@@ -103,3 +102,25 @@ See [PT integration and artifacts](docs/pt-learning.md) and the
 reward audits, validation ledgers and utility illustrations are in ignored
 `runs/phase3/`. These are preliminary single-seed diagnostics, not the Phase 4
 multi-seed held-out comparison.
+
+## Run and audit the Phase 4 controlled comparison
+
+```bash
+# Reuse the validated seed-0 pilots; train the other eight runs from scratch.
+.venv/bin/python -m pt_marl.compare --output runs/phase4 --reuse-phase3 runs/phase3
+# Rebuild tables from audited saved test outcomes without retraining/evaluating.
+.venv/bin/python -m pt_marl.compare --stage summarize --output runs/phase4 --reuse-phase3 runs/phase3
+```
+
+The runner audits and locks all 11 final-budget checkpoints before test evaluation.
+It evaluates the same 16 held-out scenarios, checks that learning/RNG state stays
+unchanged, and independently recomputes metrics from CSV ledgers. Reused runs
+remain the same replications. Results include all seeds, paired HET-HOM/HOM-RN
+differences, individual benefits, both common-utility scores, price/volume,
+participation and distribution metrics. Cyclic checks are reported separately.
+
+See [commands, metric conventions and artifacts](docs/controlled-comparison.md)
+and the [Phase 4 validation record](docs/phase4-validation.md). Tables and saved
+ledgers are under ignored `runs/phase4/`. Evidence remains descriptive; three
+seeds do not establish significance, convergence or population effects.
+The Phase 5 HTML report and `run_demo` meeting pipeline are not implemented yet.

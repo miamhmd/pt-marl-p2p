@@ -9,6 +9,7 @@ import numpy as np
 from pt_marl.config import canonical_json
 from pt_marl.market import MarketEnv, export_ledger
 from pt_marl.preferences import score_outcomes, exposure
+from pt_marl.metrics import scenario_metrics, aggregate_scenarios
 
 
 def evaluate_policy(learner, scenario_dir="data/scenarios", split="validation", output=None):
@@ -34,13 +35,14 @@ def evaluate_policy(learner, scenario_dir="data/scenarios", split="validation", 
                                for agent in learner.config.agent_ids},
                     "p2p_kwh": math.fsum(p.p2p_kwh for p in env.ledger),
                     "benefit": math.fsum(s.benefit for p in env.ledger for s in p.settlements),
-                    **score_outcomes(learner.config, cash, quantities, learner.reward_spec)})
+                    **score_outcomes(learner.config, cash, quantities, learner.reward_spec),
+                    "market_metrics": scenario_metrics(env.trace(), learner.config, learner.reward_spec)})
                 if output is not None:
                     export_ledger(env, Path(output)/scenario)
     finally:
         for actor, mode in zip(learner.actors, modes):
             actor.train(mode)
-    report = {"classification": "single-seed pilot; preliminary validation outcomes only", "split": split,
+    report = {"classification": "frozen-policy descriptive evaluation; preliminary outcomes", "split": split,
               "setting": learner.setting, "reward_spec": learner.reward_spec.to_dict(),
               "scenario_count": len(results), "scenarios": results,
               "mean_profit": {agent: math.fsum(row["profit"][agent] for row in results)/len(results)
@@ -59,6 +61,7 @@ def evaluate_policy(learner, scenario_dir="data/scenarios", split="validation", 
         "total": math.fsum(row["common_pt_utility"][setting]["total"] for row in results)/len(results)}
         for setting in ("hom", "het")}
     report["exposure"] = exposure(np.concatenate(deviations), learner.config.agent_ids)
+    report["market_metrics"] = aggregate_scenarios([row["market_metrics"] for row in results])
     if output is not None:
         (Path(output)/"summary.json").write_bytes(canonical_json(report))
     return report

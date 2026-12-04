@@ -1,15 +1,15 @@
-# MVP demo contract (phases 0-3)
+# MVP demo contract (phases 0-4)
 
 ## Implementation status
 
-| Implemented through Phase 3 | Deferred to later phases |
+| Implemented through Phase 4 | Deferred to Phase 5 |
 |---|---|
-| Frozen config/scenarios, paired RNGs, auction and grid settlement | Multi-seed test comparisons and assignment checks (4) |
-| Local actors, order-book critics, RN/HOM/HET rewards and checkpoints | Full price, participation and distribution metrics (4) |
-| Market/reward/update audits, seed-0 validation pilots, common PT scoring | Meeting report (5) |
+| Frozen config/scenarios, paired RNGs, auction and grid settlement | Portable HTML report and figures |
+| Local actors, order-book critics, RN/HOM/HET rewards and checkpoints | Presentation walkthrough |
+| Three-seed test comparison, cyclic checks, full metrics and audits | One-command meeting pipeline |
 
 The fixed-quote market examples and all three seed-0 pilots are executable. Pilot
-results remain preliminary; the controlled multi-seed test comparison is pending.
+results remain preliminary; the controlled multi-seed test comparison is also saved.
 The model remains a synthetic six-period, price-only demonstration without storage
 or realistic solar geography.
 
@@ -28,8 +28,8 @@ or realistic solar geography.
   encoded in YAML and shared by all three learner settings.
 - All conditions train from scratch with identical paired initialization,
   training-scenario sequence, exploration and replay-index streams. Seed-0 pilots
-  verify these controls. Planned Phase 4
-  training seeds are `[0,1,2]`; two seed-0 cyclic lambda checks give 11 planned runs.
+  verify these controls. Phase 4 uses training seeds `[0,1,2]`; two seed-0 cyclic
+  lambda checks give 11 runs. Reused pilots are not additional replications.
 
 ## Physical inputs and tie orders
 
@@ -91,7 +91,7 @@ Phase 2 checkpoints additionally retain all live/target networks, optimizer stat
 joint replay, episode position/history, exploration budget and explicit/global RNG
 states. Continuation is supported at episode boundaries, not mid-episode.
 
-## Architecture walkthrough (seed-0 pilots executable; final demo remains planned)
+## Architecture walkthrough (controlled comparison executable; report remains planned)
 
 1. Print the contract and inspect the six-period table: each prosumer switches
    roles and has equal base endowment. Show identical physical hashes for all modes.
@@ -104,9 +104,10 @@ states. Continuation is supported at episode boundaries, not mid-episode.
    critic/actor update trace. RN uses cash directly; HOM/HET use individual period
    PT values. The physical settlement is identical when bids are held fixed.
 4. Show the PT value curves and worked buyer/seller examples, then the three
-   seed-0 validation summaries with per-agent loss exposure and common-preference
-   scores. Explain HOM's mean match and the future multi-seed HET-HOM comparison.
-   One seed's outcome does not establish behavioral effects or significance.
+   validation summaries with per-agent loss exposure, then the three-seed test
+   comparison and its paired HET-HOM/HOM-RN differences. Explain HOM's mean match,
+   assignment sensitivity and unchanged-welfare cases. Three seeds provide
+   descriptive evidence without significance or population-effect claims.
 
 ## Phase 0 acceptance
 
@@ -124,4 +125,5 @@ and ledger fields are documented in `docs/market-walkthrough.md` and
 `docs/market-ledger-schema.md`. Phase 2's learner and validation are documented in
 `docs/rn-learning.md` and `docs/phase2-validation.md`. Phase 3's reward integration
 and pilot gates are documented in `docs/pt-learning.md` and
-`docs/phase3-validation.md`. Phases 4-5 remain unstarted.
+`docs/phase3-validation.md`. Phase 4's protocol and validation are documented in
+`docs/controlled-comparison.md` and `docs/phase4-validation.md`. Phase 5 remains unstarted.

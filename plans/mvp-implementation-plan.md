@@ -2,7 +2,7 @@
 
 **Goal:** demonstrate the complete learning-and-trading loop and compare three behavioral settings under identical market conditions. A correct, explainable demo is the target; findings remain preliminary.
 
-**Status:** Phases 0-3 are implemented and validated: frozen inputs, auditable market, DA-MADDPG with RN/HOM/HET rewards, resumable checkpoints, common-preference scoring and matched seed-0 validation pilots. Phases 4-5 remain planned; multi-seed test comparisons and the meeting report are not implemented yet. See `docs/demo-contract.md` and `docs/phase3-validation.md`. Research sources remain in `docs/`.
+**Status:** Phases 0-4 are implemented and validated: frozen inputs, auditable market, DA-MADDPG with RN/HOM/HET rewards, resumable checkpoints, common-preference scoring, three-seed test comparisons and two cyclic assignment checks. Phase 5's meeting report remains planned. See `docs/demo-contract.md` and `docs/phase4-validation.md`. Research sources remain in `docs/`.
 
 **Scope:** three synthetic prosumers, six hourly periods, price-only bidding, midpoint double auction, grid fallback, one DA-MADDPG-style learner, and an offline report. Defer storage, flexible demand, networks, fees/losses, real data, heterogeneous references, empirical calibration, external baselines, algorithm swaps and paper-scale experiments.
 
@@ -156,18 +156,20 @@ Validation commands, pilot outcomes and exposure diagnostics: `docs/phase3-valid
 
 **To do**
 
-- [ ] Train RN/HOM/HET for seeds `0,1,2` (nine runs); evaluate final-budget checkpoints on the same 16 test scenarios.
-- [ ] Add two seed-0 HET checks with assignments `[3,1,2]` and `[2,3,1]` (11 runs total).
-- [ ] Compute Section 3 metrics/paired differences; disclose failures, assignment sensitivity and limitations.
+- [x] Train RN/HOM/HET for seeds `0,1,2` (nine runs); evaluate final-budget checkpoints on the same 16 test scenarios.
+- [x] Add two seed-0 HET checks with assignments `[3,1,2]` and `[2,3,1]` (11 runs total).
+- [x] Compute Section 3 metrics/paired differences; disclose failures, assignment sensitivity and limitations.
 
 **Deliverables:** run manifest, per-seed outcome table, individual benefits, common-utility scores and assignment-check results. Reused RN/HOM checkpoints are not new replications.
 
 **Validate / completion gate**
 
-- [ ] Pair initial weights, training-scenario order, exploration draws, replay-index RNG and tie orders across settings. Independent named streams prevent reward branches from consuming environment randomness.
-- [ ] Start from fresh weights/replay; disable exploration and freeze learning/statistics during evaluation.
-- [ ] Independently recompute metrics; require `sum(S_i)=0.20*P2P_volume` within `1e-8`.
-- [ ] Account for every run, equal budgets/scenarios and all seeds. Resolve broken learning/material drift using validation data; extend budgets equally before testing. Do not select favorable seeds or redesign test scenarios. Null/worse HET results are valid.
+- [x] Pair initial weights, training-scenario order, exploration draws, replay-index RNG and tie orders across settings. Independent named streams prevent reward branches from consuming environment randomness.
+- [x] Start from fresh weights/replay; disable exploration and freeze learning/statistics during evaluation.
+- [x] Independently recompute metrics; require `sum(S_i)=0.20*P2P_volume` within `1e-8`.
+- [x] Account for every run, equal budgets/scenarios and all seeds. Resolve broken learning/material drift using validation data; extend budgets equally before testing. Do not select favorable seeds or redesign test scenarios. Null/worse HET results are valid.
+
+Protocol and observed results: `docs/controlled-comparison.md`, `docs/phase4-validation.md`.
 
 ### Phase 5: package and rehearse the demo
 
@@ -208,7 +210,7 @@ Show all metrics/tradeoffs. Candidate improvements are higher common-profile uti
 ## 4. Project and reproducibility requirements
 
 ```text
-src/pt_marl/{config,seeds,scenarios,market,preferences,marl,evaluate,report,run_demo}.py
+src/pt_marl/{config,seeds,scenarios,market,preferences,marl,metrics,evaluate,compare,report,run_demo}.py
 configs/mvp.yaml
 tests/                       # arithmetic and integration fixtures
 data/scenarios/              # immutable arrays, IDs, tie orders and hashes
